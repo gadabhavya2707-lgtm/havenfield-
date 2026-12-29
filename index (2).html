@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ea">
+  <meta name="description" content="Explore illustrative real estate opportunities and see how portfolio insights can inform property decisions.">
+  <title>Havenfield | Real Estate Opportunities</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let savedTheme;
+      try { savedTheme = localStorage.getItem('havenfield-theme'); } catch {}
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        root.dataset.themePreference = savedTheme;
+      }
+      root.dataset.theme = root.dataset.themePreference ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2ea;
+      --light: #fdfbf5;
+      --ink: #192922;
+      --muted: #526159;
+      --forest: #174637;
+      --lime: #d7efa2;
+      --rule: #d8dbcd;
+      --display: Georgia, 'Times New Roman', serif;
+      font-family: system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    h1, h2, h3, p, figure { margin: 0; }
+    [hidden] { display: none !important; }
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid #52865d; outline-offset: 5px; }
+    .shell { width: min(1260px, calc(100% - 80px)); margin-inline: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 22px; }
+    .wordmark { display: inline-flex; align-items: center; gap: 10px; font: 700 26px var(--display); letter-spacing: -.04em; }
+    .mark { width: 26px; height: 26px; display: grid; place-items: center; background: var(--forest); color: var(--lime); border-radius: 7px 7px 2px 2px; font: 700 17px var(--display); }
+    .nav { display: flex; align-items: center; gap: clamp(18px, 4vw, 50px); font-size: 14px; }
+    .nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .pill { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 19px; border-radius: 999px; border: 1px solid transparent; background: var(--forest); color: white; font-size: 14px; font-weight: 650; }
+    .pill:hover { background: #235b46; }
+    .pill.ghost { color: var(--forest); background: transparent; border-color: #9cae9e; }
+    .pill.ghost:hover { background: #e5eadb; }
+    .pill.lime { color: var(--ink); background: var(--lime); }
+    .pill.lime:hover { background: #e8f5c8; }
+    .menu { display: none; }
+    .hero { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 600px; }
+    .intro { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; background: #e7eadd; border-radius: 24px 0 0 24px; padding: clamp(28px, 5vw, 80px); }
+    .eyebrow { font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .intro .eyebrow { display: flex; gap: 9px; align-items: center; }
+    .intro .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4e805b; }
+    h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.055em; }
+    h1 { font-size: clamp(58px, 6.4vw, 103px); line-height: .99; margin-block: 27px 22px; }
+    h1 em { color: var(--forest); font-weight: 400; }
+    h2 { font-size: clamp(42px, 5vw, 70px); line-height: 1; }
+    .lead { color: var(--muted); font-size: 17px; line-height: 1.65; max-width: 38ch; }
+    .intro .pill { margin-top: 29px; }
+    .hero-photo { display: grid; position: relative; isolation: isolate; min-width: 0; overflow: hidden; border-radius: 0 24px 24px 0; background: #233d34; }
+    .hero-photo img { height: 100%; position: absolute; inset: 0; object-position: center; }
+    .hero-photo::after { content: ''; z-index: 0; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #10241cbd); pointer-events: none; }
+    .hero-caption { z-index: 1; align-self: end; margin: 27px; padding: 14px 19px; width: fit-content; background: var(--light); border-radius: 12px; }
+    .hero-caption strong { font: 400 22px var(--display); display: block; margin-top: 3px; }
+    .hero-caption span { font-size: 11px; color: var(--muted); }
+    .overview { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
+    .overview div { display: flex; gap: 14px; align-items: center; padding: 24px 16px; justify-content: center; font-size: 14px; font-weight: 650; }
+    .overview div + div { border-left: 1px solid var(--rule); }
+    .overview span { font: 400 21px var(--display); color: #476551; }
+    .section { padding-block: clamp(65px, 9vw, 120px); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 28px; }
+    .section-heading .eyebrow, .insights .eyebrow { margin-bottom: 12px; color: #496656; }
+    .filters, .periods { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filters button, .periods button { border: 1px solid #b8c0b3; background: transparent; border-radius: 999px; padding: 8px 13px; font-size: 13px; }
+    .filters button[aria-pressed="true"], .periods button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: white; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .property { background: var(--light); border: 1px solid var(--rule); overflow: hidden; border-radius: 17px; }
+    .property img { aspect-ratio: 1.5; }
+    .property-info { padding: 19px 20px 16px; }
+    .property-info h3 { font: 400 clamp(23px, 2.7vw, 33px) var(--display); margin-block: 6px; }
+    .property-type { font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #486453; }
+    .property-location, .property summary, .property details p, .fine { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .property details { border-top: 1px solid var(--rule); margin-top: 15px; padding-top: 12px; }
+    .property summary { cursor: pointer; color: var(--forest); font-weight: 650; }
+    .property details p { margin-top: 8px; }
+    .fine { margin-top: 13px; }
+    .insights-wrap { background: #e4e9dd; }
+    .insights { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(24px, 7vw, 100px); }
+    .insights .lead { margin-block: 18px 24px; }
+    .features { list-style: none; padding: 0; margin: 0; }
+    .features li { padding: 12px 0; border-top: 1px solid #bdc9b9; font-size: 15px; }
+    .dashboard { padding: clamp(17px, 3.5vw, 34px); background: var(--light); border: 1px solid #cdd5c9; border-radius: 17px; }
+    .dashboard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .dashboard h3 { font-size: 15px; }
+    .amount { font: 400 clamp(29px, 5vw, 53px) var(--display); margin: 7px 0 13px; }
+    .chart { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: end; gap: clamp(4px, 1.3vw, 13px); height: 153px; padding-inline: 10px; border-bottom: 1px solid #b9c4b6; background: repeating-linear-gradient(to top, transparent, transparent 37px, #e4e8dd 37px, #e4e8dd 38px); }
+    .bar { min-width: 0; height: var(--height); background: #bbd1ad; border-radius: 5px 5px 0 0; transition: height .28s ease; }
+    .bar:last-child { background: #28614a; }
+    .chart-labels { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: 11px; }
+    footer { background: #172e25; color: #f4f2ea; padding-block: 32px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 15px; align-items: center; flex-wrap: wrap; }
+    footer p { color: #c2cec1; font-size: 12px; }
+    footer a:last-child { font-size: 14px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 900px) {
+      .shell { width: calc(100% - 44px); }
+      .hero { min-height: 510px; }
+      .intro { padding: 29px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 700px) {
+      .shell { width: calc(100% - 32px); }
+      .topbar { flex-wrap: wrap; padding-block: 16px; gap: 10px; }
+      .menu { display: inline-flex; }
+      .nav { order: 3; width: 100%; gap: 0; flex-direction: column; align-items: stretch; }
+      .nav a { padding: 12px 4px; border-bottom: 1px solid var(--rule); }
+      .nav.is-collapsed { display: none; }
+      .top-cta { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .intro { border-radius: 17px 17px 0 0; padding-block: 40px; }
+      h1 { font-size: clamp(50px, 11vw, 77px); }
+      .hero-photo { min-height: 340px; border-radius: 0 0 17px 17px; }
+      .hero-caption { margin: 16px; }
+      .overview { grid-template-columns: 1fr; }
+      .overview div { justify-content: flex-start; padding: 12px 4px; }
+      .overview div + div { border-left: none; border-top: 1px solid var(--rule); }
+      .cards, .insights { grid-template-columns: 1fr; }
+      .property img { aspect-ratio: 1.7; }
+    }
+    @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+    /* Theme tokens shared by both palettes. */
+    :root {
+      --hero-bg: #e7eadd;
+      --section-bg: #e4e9dd;
+      --border: #a9b7aa;
+      --hover-bg: #e5eadb;
+      --accent: #174637;
+      --accent-hover: #235b46;
+      --accent-text: #fff;
+      --kicker: #486453;
+      --chart-grid: #e4e8dd;
+      --chart-bar: #bbd1ad;
+      --chart-last: #28614a;
+      --focus: #52865d;
+      --shadow: 0 12px 30px #17312618;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101914;
+      --light: #1c2921;
+      --ink: #f2f2e7;
+      --muted: #bfcdc0;
+      --forest: #c5e6ab;
+      --rule: #354539;
+      --hero-bg: #213328;
+      --section-bg: #17251c;
+      --border: #647b67;
+      --hover-bg: #334737;
+      --accent: #c5e6ab;
+      --accent-hover: #d6f0bf;
+      --accent-text: #15281b;
+      --kicker: #b3cca8;
+      --chart-grid: #334438;
+      --chart-bar: #65846f;
+      --chart-last: #c5e6ab;
+      --focus: #d7efa2;
+      --shadow: 0 12px 30px #0005;
+    }
+    :focus-visible { outline-color: var(--focus); }
+    .intro { background: var(--hero-bg); }
+    .intro .eyebrow::before { background: var(--kicker); }
+    .insights-wrap { background: var(--section-bg); }
+    .section-heading .eyebrow, .insights .eyebrow, .property-type, .overview span { color: var(--kicker); }
+    .features li, .chart, .chart-labels { border-color: var(--rule); }
+    .dashboard, .filters button, .periods button, .pill.ghost, .theme-toggle { border-color: var(--border); }
+    .pill, .filters button[aria-pressed="true"], .periods button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .pill:hover { background: var(--accent-hover); }
+    .pill.ghost, .theme-toggle { color: var(--forest); background: transparent; }
+    .pill.ghost:hover, .theme-toggle:hover { background: var(--hover-bg); }
+    .mark { background: var(--accent); color: var(--accent-text); }
+    .chart {
+      background: repeating-linear-gradient(to top, transparent 0 37px, var(--chart-grid) 37px 38px);
+    }
+    .bar { background: var(--chart-bar); }
+    .bar:last-child { background: var(--chart-last); }
+    footer { border-top: 1px solid var(--rule); }
+    footer .mark { background: #d7efa2; color: #172e25; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-width: 1px;
+      border-style: solid;
+      border-radius: 50%;
+      line-height: 1;
+      font-size: 19px;
+    }
+    .theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
+    [data-theme="dark"] .theme-toggle .sun { display: inline; }
+
+    .scroll-progress {
+      position: fixed;
+      z-index: 5;
+      inset: 0 0 auto;
+      height: 3px;
+      pointer-events: none;
+      background: var(--forest);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    #opportunities, #insights { scroll-margin-top: 18px; }
+
+    @media (max-width: 700px) {
+      .header-actions { gap: 6px; }
+      .topbar .menu { padding-inline: 12px; min-height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .pill, .theme-toggle, .filters button, .periods button {
+        transition: transform .2s ease, box-shadow .2s ease, color .2s ease, background-color .2s ease, border-color .2s ease;
+      }
+      .pill > span { transition: transform .23s ease; }
+      .pill:active, .theme-toggle:active, .filters button:active, .periods button:active { transform: scale(.96); }
+      .property { transition: transform .28s ease, box-shadow .28s ease; }
+      .property img { transition: transform .55s ease; }
+      .property-media { overflow: hidden; }
+      .hero-caption { animation: hero-caption-in .65s .12s both; }
+      .hero-photo.is-parallax img { transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.19); }
+      [data-reveal].awaiting-reveal .reveal-content {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      .reveal-content { transition: opacity .5s ease, transform .55s cubic-bezier(.2, .7, .25, 1); }
+      [data-reveal]:focus-within .reveal-content { opacity: 1; transform: none; }
+      .chart .bar { transition: height .5s cubic-bezier(.18, .72, .22, 1); }
+      .chart.is-entering .bar { height: 0; }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .pill:hover, .theme-toggle:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+      .pill:hover > span { transform: translate(2px, -2px); }
+      .property:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+      .property:hover img { transform: scale(1.055); }
+    }
+
+    @keyframes hero-caption-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="scroll-progress" aria-hidden="true" hidden></div>
+  <header class="shell topbar">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">H</span>Havenfield</a>
+    <nav class="nav" id="navigation" aria-label="Main navigation">
+      <a href="#opportunities">Properties</a>
+      <a href="#insights">Portfolio insights</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span class="moon" aria-hidden="true">☾</span>
+        <span class="sun" aria-hidden="true">☀</span>
+      </button>
+      <button class="pill ghost menu" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <a class="pill ghost top-cta" href="#opportunities">Explore properties <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="hero-heading">
+      <div class="intro">
+        <p class="eyebrow">Real estate investment</p>
+        <h1 id="hero-heading">Find property.<br><em>See potential.</em></h1>
+        <p class="lead">Explore real estate by asset type and see what portfolio performance can look like over time.</p>
+        <a class="pill" href="#opportunities">View opportunities <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=1400&amp;q=82" alt="A contemporary residence with expansive windows and landscaped grounds" fetchpriority="high">
+        <figcaption class="hero-caption"><span>FEATURED CONCEPT</span><strong>The Grove Residence</strong></figcaption>
+      </figure>
+    </section>
+
+    <div class="shell overview" aria-label="Platform capabilities">
+      <div><span aria-hidden="true">⌂</span> Browse property opportunities</div>
+      <div><span aria-hidden="true">↗</span> Compare asset types</div>
+      <div><span aria-hidden="true">◫</span> Review portfolio trends</div>
+    </div>
+
+    <section class="shell section" id="opportunities" data-reveal aria-labelledby="opportunities-heading">
+      <div class="reveal-content">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Property collection</p>
+            <h2 id="opportunities-heading">Explore opportunities</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter by asset type" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">All properties</button>
+            <button type="button" data-filter="residential" aria-pressed="false">Residential</button>
+            <button type="button" data-filter="hospitality" aria-pressed="false">Hospitality</button>
+          </div>
+        </div>
+        <p class="sr-only" id="results-status" role="status"></p>
+        <div class="cards">
+          <article class="property" data-category="residential">
+            <div class="property-media">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Landscaped exterior of a modern house" loading="lazy">
+            </div>
+            <div class="property-info">
+              <p class="property-type">Residential</p>
+              <h3>The Grove Residence</h3>
+              <p class="property-location">Pune, India</p>
+              <details><summary>Property overview</summary><p>A residential concept with landscaped outdoor space and flexible family living areas.</p></details>
+            </div>
+          </article>
+          <article class="property" data-category="hospitality">
+            <div class="property-media">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Bright lounge with natural finishes and large windows" loading="lazy">
+            </div>
+            <div class="property-info">
+              <p class="property-type">Hospitality</p>
+              <h3>Palm Court Retreat</h3>
+              <p class="property-location">Goa, India</p>
+              <details><summary>Property overview</summary><p>A boutique stay concept built around shared lounges and longer guest stays.</p></details>
+            </div>
+          </article>
+          <article class="property" data-category="residential">
+            <div class="property-media">
+              <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Contemporary residential interior with open-plan living space" loading="lazy">
+            </div>
+            <div class="property-info">
+              <p class="property-type">Residential</p>
+              <h3>Cedar House</h3>
+              <p class="property-location">Bengaluru, India</p>
+              <details><summary>Property overview</summary><p>An urban residence concept with open-plan interiors for long-term rental use.</p></details>
+            </div>
+          </article>
+        </div>
+        <p class="fine">Illustrative properties and locations.</p>
+      </div>
+    </section>
+
+    <section class="insights-wrap" id="insights" data-reveal aria-labelledby="insights-heading">
+      <div class="shell section insights reveal-content">
+        <div>
+          <p class="eyebrow">Portfolio insights</p>
+          <h2 id="insights-heading">The numbers behind the property</h2>
+          <p class="lead">Switch between periods to see how a sample portfolio's monthly rental income can be presented.</p>
+          <ul class="features">
+            <li>Review monthly rental income</li>
+            <li>Compare reporting periods</li>
+            <li>See recent trends at a glance</li>
+          </ul>
+        </div>
+        <div class="dashboard">
+          <div class="dashboard-head">
+            <div>
+              <h3>Monthly rental income</h3>
+              <p class="amount" id="amount" aria-live="polite">₹3,84,000</p>
+            </div>
+            <div class="periods" role="group" aria-label="Chart period" hidden>
+              <button type="button" data-period="2025" aria-pressed="false">2025</button>
+              <button type="button" data-period="2026" aria-pressed="true">2026</button>
+            </div>
+          </div>
+          <div class="chart" id="chart" role="img" aria-label="Example 2026 monthly income, January through August: ₹1.68 lakh, ₹2.12 lakh, ₹1.96 lakh, ₹2.56 lakh, ₹2.84 lakh, ₹2.60 lakh, ₹3.32 lakh, ₹3.84 lakh">
+            <span class="bar" style="--height:42%"></span><span class="bar" style="--height:53%"></span>
+            <span class="bar" style="--height:49%"></span><span class="bar" style="--height:64%"></span>
+            <span class="bar" style="--height:71%"></span><span class="bar" style="--height:65%"></span>
+            <span class="bar" style="--height:83%"></span><span class="bar" style="--height:96%"></span>
+          </div>
+          <div class="chart-labels" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+          <p class="fine">Illustrative data. The headline shows the August value for the selected year.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">H</span>Havenfield</a>
+      <p>Real estate landing page demo</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.querySelector('.menu');
+    const navigation = document.querySelector('#navigation');
+    menu.hidden = false;
+    navigation.classList.add('is-collapsed');
+
+    function setMenu(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      navigation.classList.toggle('is-collapsed', !open);
+    }
+
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+    navigation.addEventListener('click', (event) => {
+      if (event.target.closest('a') && menu.getAttribute('aria-expanded') === 'true' &&
+          matchMedia('(max-width: 700px)').matches) {
+        setMenu(false);
+        const destination = document.querySelector(event.target.closest('a').hash);
+        destination.setAttribute('tabindex', '-1');
+        destination.focus({ preventScroll: true });
+      }
+    });
+    document.querySelector('.topbar').addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+
+    const filters = document.querySelector('.filters');
+    const propertyCards = [...document.querySelectorAll('.property')];
+    const resultsStatus = document.querySelector('#results-status');
+    filters.hidden = false;
+    filters.addEventListener('click', (event) => {
+      const selected = event.target.closest('[data-filter]');
+      if (!selected) return;
+      filters.querySelectorAll('button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button === selected));
+      });
+      propertyCards.forEach((card) => {
+        card.hidden = selected.dataset.filter !== 'all' && card.dataset.category !== selected.dataset.filter;
+      });
+      const count = propertyCards.filter((card) => !card.hidden).length;
+      resultsStatus.textContent = count === 1 ? '1 property shown' : count + ' properties shown';
+    });
+
+    const exampleIncome = {
+      2025: [128000, 148000, 172000, 168000, 192000, 212000, 240000, 264000],
+      2026: [168000, 212000, 196000, 256000, 284000, 260000, 332000, 384000],
+    };
+    const currency = new Intl.NumberFormat('en-IN', {
+      style: 'currency', currency: 'INR', maximumFractionDigits: 0,
+    });
+    const periods = document.querySelector('.periods');
+    const amount = document.querySelector('#amount');
+    const chart = document.querySelector('#chart');
+    const bars = chart.querySelectorAll('.bar');
+    periods.hidden = false;
+    periods.addEventListener('click', (event) => {
+      const selected = event.target.closest('[data-period]');
+      if (!selected) return;
+      const year = selected.dataset.period;
+      const values = exampleIncome[year];
+      periods.querySelectorAll('button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button === selected));
+      });
+      values.forEach((value, index) => {
+        bars[index].style.setProperty('--height', (value / 4000) + '%');
+      });
+      amount.textContent = currency.format(values.at(-1));
+      chart.setAttribute('aria-label',
+        'Example ' + year + ' monthly income, January through August: ' + values.map((value) => currency.format(value)).join(', '));
+    });
+
+    // Honor the system theme until the visitor selects a theme.
+    const themeButton = document.querySelector('.theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
+    let chosenTheme = root.dataset.themePreference || null;
+
+    function applyTheme() {
+      const theme = chosenTheme || (systemTheme.matches ? 'dark' : 'light');
+      root.dataset.theme = theme;
+      themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+      themeButton.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    applyTheme();
+    themeButton.hidden = false;
+    themeButton.addEventListener('click', () => {
+      chosenTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('havenfield-theme', chosenTheme);
+      } catch {
+        // Theme control still works when persistent storage is unavailable.
+      }
+      applyTheme();
+    });
+    systemTheme.addEventListener('change', applyTheme);
+
+    // Scroll effects share one requestAnimationFrame callback.
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const photo = document.querySelector('.hero-photo');
+    const progress = document.querySelector('.scroll-progress');
+    const revealSections = document.querySelectorAll('[data-reveal]');
+    let animationFrame = 0;
+    let revealObserver;
+
+    function renderScrollEffects() {
+      animationFrame = 0;
+      const range = root.scrollHeight - window.innerHeight;
+      const scrollFraction = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+      progress.style.transform = 'scaleX(' + scrollFraction + ')';
+
+      const photoBounds = photo.getBoundingClientRect();
+      if (photoBounds.bottom <= 0 || photoBounds.top >= window.innerHeight) return;
+
+      const offset = Math.max(0, Math.min(24, (96 - photoBounds.top) * .12));
+      photo.style.setProperty('--parallax-y', offset.toFixed(2) + 'px');
+    }
+
+    function queueScrollEffects() {
+      if (!reducedMotion.matches && !animationFrame) {
+        animationFrame = requestAnimationFrame(renderScrollEffects);
+      }
+    }
+
+    function updateMotion() {
+      const animate = !reducedMotion.matches;
+      photo.classList.toggle('is-parallax', animate);
+      progress.hidden = !animate;
+
+      if (!animate) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        revealObserver?.disconnect();
+        revealSections.forEach((section) => section.classList.remove('awaiting-reveal'));
+        chart.classList.remove('is-entering');
+        return;
+      }
+
+      queueScrollEffects();
+      if (!('IntersectionObserver' in window) || revealObserver) return;
+
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          target.classList.remove('awaiting-reveal');
+          if (target.id === 'insights') chart.classList.remove('is-entering');
+          revealObserver.unobserve(target);
+        });
+      }, { threshold: 0.05 });
+
+      revealSections.forEach((section) => {
+        if (section.getBoundingClientRect().top < window.innerHeight) return;
+        section.classList.add('awaiting-reveal');
+        if (section.id === 'insights') chart.classList.add('is-entering');
+        revealObserver.observe(section);
+      });
+    }
+
+    window.addEventListener('scroll', queueScrollEffects, { passive: true });
+    window.addEventListener('resize', queueScrollEffects);
+    reducedMotion.addEventListener('change', updateMotion);
+    updateMotion();
+  </script>
+</body>
+</html>
